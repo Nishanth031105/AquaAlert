@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-body">
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-logo">💧 AquaAlert</div>
+      <h2>{{ _('create_account') }}</h2>
+      <p class="auth-subtitle">Join the community flood network for early warnings.</p>
+      
+      <form method="POST" action="/signup">
+        <div class="form-group">
+          <label>{{ _('full_name') }}</label>
+          <input type="text" name="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>{{ _('email_address') }}</label>
+          <input type="email" name="email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label>{{ _('phone_number') }}</label>
+          <input type="tel" name="phone" required placeholder="+91 98765 43210">
+          <small style="color:var(--text-secondary); margin-top:4px; display:block;">Include country code. Crucial for offline satellite alerts.</small>
+        </div>
+        <div class="form-group">
+          <label>{{ _('password') }}</label>
+          <input type="password" name="password" required placeholder="••••••••" minlength="6">
+        </div>
+        
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms" required checked disabled>
+          <label for="terms">{{ _('terms_agree') }}</label>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">{{ _('get_started') }}</button>
+      </form>
+      
+      <div class="auth-footer">
+        {{ _('already_have_account') }} <a href="/login">{{ _('login_here') }}</a>
+      </div>
+    </div>
+    <div class="auth-visual">
+      <div class="auth-wave"></div>
+      <div class="auth-tagline">
+        <h3>Community Powered</h3>
+        <p>Your reports help the ML engine become more accurate for everyone.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
